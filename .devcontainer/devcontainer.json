@@ -1,0 +1,15 @@
+{
+  "name": "dfs",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["openai.chatgpt", "ms-python.python"]
+    }
+  },
+  "forwardPorts": [3000, 8001, 8002]
+}
+
