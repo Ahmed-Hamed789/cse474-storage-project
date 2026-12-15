@@ -37,12 +37,12 @@ Each line has a test in the task named.
 
 Everything runs in GitHub Codespaces, so the laptop needs no Docker and no virtualization. If Docker does work locally, the same commands run there too.
 
-- [ ] Create a **private** GitHub repository and upload every file in this folder to `main`, including `.devcontainer/devcontainer.json`, which installs Python 3.11, Docker, kubectl, Minikube and the Codex extension.
+- [x] Create a **private** GitHub repository and upload every file in this folder to `main`, including `.devcontainer/devcontainer.json`, which installs Python 3.11, Docker, kubectl, Minikube and the Codex extension.
 
 In that file, keep `-bookworm` in the image name: the Docker feature does not install with its default settings on Debian 13.
 
-- [ ] On GitHub, choose **Code > Codespaces > New with options** and pick the **2-core** machine.
-- [ ] Check in its terminal: `docker run --rm hello-world` prints "Hello from Docker!", and `minikube version` and `kubectl version --client` both print a version.
+- [x] On GitHub, choose **Code > Codespaces > New with options** and pick the **2-core** machine.
+- [x] Check in its terminal: `docker run --rm hello-world` prints "Hello from Docker!", and `minikube version` and `kubectl version --client` both print a version.
 
 **Using the free hours well** (120 core-hours a month on a free account, 180 with the GitHub Student Developer Pack):
 
@@ -108,7 +108,7 @@ def conn()                            # context manager: pooled connection, dict
 
 Environment: `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_TOKEN`.
 
-- [ ] **Step 1: Set up.** In `.gitignore`, list `.venv`, `__pycache__`, `.env`, `*.db`, `data/`. Create `.venv`, then start the test database:
+- [x] **Step 1: Set up.** In `.gitignore`, list `.venv`, `__pycache__`, `.env`, `*.db`, `data/`. Create `.venv`, then start the test database:
 
 ```bash
 docker run -d --name test-pg -e POSTGRES_PASSWORD=test -p 5433:5432 postgres:16-alpine
@@ -116,7 +116,7 @@ docker run -d --name test-pg -e POSTGRES_PASSWORD=test -p 5433:5432 postgres:16-
 
 `conftest.py` uses `TEST_DATABASE_URL`, default `postgresql://postgres:test@localhost:5433/postgres`. It recreates the `public` schema before each test and provides a `client` fixture that waits until `/ready` returns 200.
 
-- [ ] **Step 2: Write the failing tests for `common.py`.**
+- [x] **Step 2: Write the failing tests for `common.py`.**
 
 ```python
 def test_health_envelope(client):
@@ -140,7 +140,7 @@ def test_metrics_count_requests(client):
     assert "http_requests_total" in client.get("/metrics").text
 ```
 
-- [ ] **Step 3: Write the failing Auth tests.** `ALI = {"name": "Ali", "email": "a@mail.com", "password": "Strong123"}`
+- [x] **Step 3: Write the failing Auth tests.** `ALI = {"name": "Ali", "email": "a@mail.com", "password": "Strong123"}`
 
 ```python
 def test_register_then_verify(client):
@@ -175,9 +175,9 @@ def test_expired_token_is_401(client):
     assert client.get("/auth/verify", headers={"Authorization": f"Bearer {old}"}).status_code == 401
 ```
 
-- [ ] **Step 4: Run them.** `(cd services/auth && python -m pytest -v)`. Expected: FAIL, modules missing.
+- [x] **Step 4: Run them.** `(cd services/auth && python -m pytest -v)`. Expected: FAIL, modules missing.
 
-- [ ] **Step 5: Implement `common.py` and `db.py`.**
+- [x] **Step 5: Implement `common.py` and `db.py`.**
   - `request_id` comes from `X-Request-ID` or a new UUID. Keep it on `request.state` for error handlers and in a context variable for `call_headers()`.
   - Map `RequestValidationError` to 422 `VALIDATION_ERROR` and unhandled exceptions to 500 `INTERNAL_ERROR` without leaking the exception text.
   - Metrics: counter `http_requests_total` and histogram `http_request_duration_seconds`, with labels `service`, `method`, `path` (the route template, never the raw URL) and, on the counter, `status`.
@@ -185,13 +185,13 @@ def test_expired_token_is_401(client):
   - Apply the schema inside `pg_advisory_lock(474)`. Two replicas running `CREATE TABLE IF NOT EXISTS` together can otherwise fail.
   - Give the pool `check=ConnectionPool.check_connection` so it recovers when PostgreSQL restarts.
 
-- [ ] **Step 6: Implement Auth.** Schema from DESIGN section 4. In `security.py`: `make_token(user_id, role, ttl_seconds=3600) -> str` (HS256), `hash_password`, `check_password`, `new_refresh_token() -> tuple[str, str]` (token, SHA-256). Passwords are 8 to 72 bytes in UTF-8. Store emails in lowercase. Use up a refresh token with `DELETE ... WHERE token_hash=%s AND expires_at > now() RETURNING user_id`. Read the Bearer token with FastAPI's `HTTPBearer(auto_error=False)` so `/docs` shows an Authorize button.
+- [x] **Step 6: Implement Auth.** Schema from DESIGN section 4. In `security.py`: `make_token(user_id, role, ttl_seconds=3600) -> str` (HS256), `hash_password`, `check_password`, `new_refresh_token() -> tuple[str, str]` (token, SHA-256). Passwords are 8 to 72 bytes in UTF-8. Store emails in lowercase. Use up a refresh token with `DELETE ... WHERE token_hash=%s AND expires_at > now() RETURNING user_id`. Read the Bearer token with FastAPI's `HTTPBearer(auto_error=False)` so `/docs` shows an Authorize button.
 
-- [ ] **Step 7: Run the tests again.** Expected: all PASS. `ruff check .` is clean.
+- [x] **Step 7: Run the tests again.** Expected: all PASS. `ruff check .` is clean.
 
-- [ ] **Step 8: Dockerfile.** Base `python:3.11-slim`, non-root user, and the exec form `CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]` so the app is process 1. `docker build services/auth` succeeds.
+- [x] **Step 8: Dockerfile.** Base `python:3.11-slim`, non-root user, and the exec form `CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]` so the app is process 1. `docker build services/auth` succeeds.
 
-- [ ] **Step 9: Commit.** `feat: add auth service`
+- [x] **Step 9: Commit.** `feat: add auth service`
 
 ---
 
