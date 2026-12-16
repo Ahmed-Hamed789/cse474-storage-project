@@ -1,0 +1,124 @@
+x-db: &db
+  image: postgres:16-alpine
+  environment:
+    POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+  healthcheck:
+    test: ["CMD", "pg_isready", "-U", "postgres"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+x-app: &app
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+    interval: 3s
+    timeout: 5s
+    retries: 30
+
+x-internal: &internal
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:?}
+  REGISTRY_URL: http://node-registry:8000
+
+services:
+  auth-db:
+    <<: *db
+    volumes: [auth-data:/var/lib/postgresql/data]
+
+  auth:
+    <<: *app
+    build: services/auth
+    ports: ["127.0.0.1:8001:8000"]
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?}@auth-db/postgres
+      JWT_SECRET: ${JWT_SECRET:?}
+
+  metadata-db:
+    <<: *db
+    volumes: [metadata-data:/var/lib/postgresql/data]
+
+  metadata:
+    <<: *app
+    build: services/metadata
+    ports: ["127.0.0.1:8002:8000"]
+    depends_on:
+      metadata-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?}@metadata-db/postgres
+      <<: *internal
+      REPLICATION_URL: http://replication:8000
+      AUTH_URL: http://auth:8000
+
+  node-registry-db:
+    <<: *db
+    volumes: [node-registry-data:/var/lib/postgresql/data]
+
+  node-registry:
+    <<: *app
+    build: services/node-registry
+    ports: ["127.0.0.1:8003:8000"]
+    depends_on:
+      node-registry-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?}@node-registry-db/postgres
+      <<: *internal
+      REPLICATION_URL: http://replication:8000
+
+  replication-db:
+    <<: *db
+    volumes: [replication-data:/var/lib/postgresql/data]
+
+  replication:
+    <<: *app
+    build: services/replication
+    ports: ["127.0.0.1:8004:8000"]
+    depends_on:
+      replication-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?}@replication-db/postgres
+      <<: *internal
+      METADATA_URL: http://metadata:8000
+
+  storage-0:
+    <<: *app
+    build: services/storage-node
+    ports: ["127.0.0.1:8010:8000"]
+    volumes: [storage-0-data:/data]
+    environment:
+      <<: *internal
+      NODE_NAME: storage-0
+      BASE_URL: http://storage-0:8000
+
+  storage-1:
+    <<: *app
+    build: services/storage-node
+    ports: ["127.0.0.1:8011:8000"]
+    volumes: [storage-1-data:/data]
+    environment:
+      <<: *internal
+      NODE_NAME: storage-1
+      BASE_URL: http://storage-1:8000
+
+  storage-2:
+    <<: *app
+    build: services/storage-node
+    ports: ["127.0.0.1:8012:8000"]
+    volumes: [storage-2-data:/data]
+    environment:
+      <<: *internal
+      NODE_NAME: storage-2
+      BASE_URL: http://storage-2:8000
+
+volumes:
+  auth-data:
+  metadata-data:
+  node-registry-data:
+  replication-data:
+  storage-0-data:
+  storage-1-data:
+  storage-2-data:

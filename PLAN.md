@@ -404,7 +404,7 @@ def test_no_nodes_is_503(client, registry_returns):
 
 Environment: `DATABASE_URL`, `INTERNAL_TOKEN`, `AUTH_URL`, `REPLICATION_URL`, `REGISTRY_URL`, `CHUNK_SIZE=1048576`.
 
-- [ ] **Step 1: Write the failing unit tests.** The `cluster` fixture uses respx to fake Auth, Registry, Replication and three in-memory nodes. It offers `cluster.fail(node)`, `cluster.wipe(node)` and `cluster.damage(node)`.
+- [x] **Step 1: Write the failing unit tests.** The `cluster` fixture uses respx to fake Auth, Registry, Replication and three in-memory nodes. It offers `cluster.fail(node)`, `cluster.wipe(node)` and `cluster.damage(node)`.
 
 ```python
 MB = 1048576
@@ -458,16 +458,16 @@ def test_replica_update_is_internal_and_never_empty(api, internal, cluster):
     assert api.chunks_of(c)["nodes"] == ["storage-2"]
 ```
 
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 2: Run them.** Expected: FAIL.
+- [x] **Step 3: Implement.**
   - Read the upload 1 MB at a time; never hold the whole file in memory.
   - `replication_factor` in the upload response is the lowest number of copies any chunk really has.
   - On download, fetch the first chunk before sending headers, so total failure is a proper 503. Try UP nodes first. A node that fails once is tried last for the rest of that download.
   - Send `Content-Length`, and the name as `filename*=UTF-8''<percent-encoded>`.
   - Deleting objects on nodes is best effort; the database rows always go.
-- [ ] **Step 4: Run the unit tests.** Expected: PASS.
-- [ ] **Step 5: Write `docker-compose.yml`.** One container per service, one PostgreSQL per database, three storage nodes with volumes. Host ports: auth 8001, metadata 8002, node-registry 8003, replication 8004, storage 8010 to 8012. Secrets come from `.env`, copied from `.env.example`.
-- [ ] **Step 6: Write the end-to-end test.**
+- [x] **Step 4: Run the unit tests.** Expected: PASS.
+- [x] **Step 5: Write `docker-compose.yml`.** One container per service, one PostgreSQL per database, three storage nodes with volumes. Host ports: auth 8001, metadata 8002, node-registry 8003, replication 8004, storage 8010 to 8012. Secrets come from `.env`, copied from `.env.example`.
+- [x] **Step 6: Write the end-to-end test.**
 
 ```python
 def test_three_chunks_on_three_nodes(user):
@@ -478,8 +478,8 @@ def test_three_chunks_on_three_nodes(user):
     assert user.download(f["file_id"]) == body
 ```
 
-- [ ] **Step 7: Run it.** `docker compose up -d --build --wait && python -m pytest tests/e2e -v`. Expected: PASS. Then upload a file by hand through `/docs` on forwarded port 8002 (the Ports tab in Codespaces).
-- [ ] **Step 8: Commit.** `feat: add metadata service and end-to-end upload`
+- [x] **Step 7: Run it.** `docker compose up -d --build --wait && python -m pytest tests/e2e -v`. Expected: PASS. Then upload a file by hand through `/docs` on forwarded port 8002 (the Ports tab in Codespaces).
+- [x] **Step 8: Commit.** `feat: add metadata service and end-to-end upload`
 
 ---
 
