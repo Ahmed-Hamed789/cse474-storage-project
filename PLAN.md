@@ -348,7 +348,7 @@ def test_unknown_node_registers_again():
 - `planner.choose_nodes(chunk_id: int, nodes: list[str], count: int) -> list[str]`
 - `clients.up_nodes() -> dict[str, str]` (name to base URL)
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```python
 N = ["storage-0", "storage-1", "storage-2"]
@@ -371,10 +371,10 @@ def test_no_nodes_is_503(client, registry_returns):
     assert r.status_code == 503 and r.json()["error"]["code"] == "NO_HEALTHY_NODES"
 ```
 
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.** Create both tables now. Insert one `replication_policies` row (id 1, from env `REPLICATION_FACTOR=2`) with `ON CONFLICT DO NOTHING`; plans read the factor from that row. `replication_tasks.target_node` may be null. Add the unique index on `chunk_id` `WHERE status='PENDING'`.
-- [ ] **Step 4: Run the tests.** Expected: PASS.
-- [ ] **Step 5: Commit.** `feat: add replication planning`
+- [x] **Step 2: Run them.** Expected: FAIL.
+- [x] **Step 3: Implement.** Create both tables now. Insert one `replication_policies` row (id 1, from env `REPLICATION_FACTOR=2`) with `ON CONFLICT DO NOTHING`; plans read the factor from that row. `replication_tasks.target_node` may be null. Add the unique index on `chunk_id` `WHERE status='PENDING'`.
+- [x] **Step 4: Run the tests.** Expected: PASS.
+- [x] **Step 5: Commit.** `feat: add replication planning`
 
 ---
 
