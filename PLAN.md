@@ -216,7 +216,7 @@ def test_expired_token_is_401(client):
 
 Environment: `DATABASE_URL`, `INTERNAL_TOKEN`, `REPLICATION_URL`, `NODE_TIMEOUT_SECONDS=15`, `SWEEP_INTERVAL_SECONDS=5`.
 
-- [ ] **Step 1: Write the failing tests.** Fixture helpers: `register(name)` returns the id; `age(name, seconds)` moves `last_seen` back.
+- [x] **Step 1: Write the failing tests.** Fixture helpers: `register(name)` returns the id; `age(name, seconds)` moves `last_seen` back.
 
 ```python
 def test_registering_twice_keeps_one_node(register, client):
@@ -246,8 +246,8 @@ def test_internal_token_is_required(client):
     assert client.get("/nodes", headers={"X-Internal-Token": "wrong"}).status_code == 401
 ```
 
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.** Registering is an upsert on `name`. `mark_down` is one statement, using the database clock so the replicas never disagree:
+- [x] **Step 2: Run them.** Expected: FAIL.
+- [x] **Step 3: Implement.** Registering is an upsert on `name`. `mark_down` is one statement, using the database clock so the replicas never disagree:
 
 ```sql
 UPDATE nodes SET status='DOWN'
@@ -256,8 +256,8 @@ WHERE status='UP' AND last_seen < now() - make_interval(secs => %s) RETURNING na
 
 Metric: gauge `nodes_up`, read from the database. The sweep thread logs errors and keeps running.
 
-- [ ] **Step 4: Run the tests.** Expected: PASS.
-- [ ] **Step 5: Commit.** `feat: add node registry`
+- [x] **Step 4: Run the tests.** Expected: PASS.
+- [x] **Step 5: Commit.** `feat: add node registry`
 
 ---
 
