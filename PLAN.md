@@ -503,7 +503,7 @@ def test_three_chunks_on_three_nodes(user):
 - `checker.enqueue_missing(exclude: str | None = None) -> int`, `checker.check(deep: bool) -> dict`
 - `worker.run_once() -> bool` (False when there was nothing to do)
 
-- [ ] **Step 1: Write the failing tests.** The `world` fixture fakes Metadata, the Registry and the nodes in memory. Chunk 1 starts on storage-0 and storage-1.
+- [x] **Step 1: Write the failing tests.** The `world` fixture fakes Metadata, the Registry and the nodes in memory. Chunk 1 starts on storage-0 and storage-1.
 
 ```python
 def test_node_down_creates_one_task_per_chunk(world, client):
@@ -553,14 +553,14 @@ def test_chaos_errors_are_not_corruption(world):
     assert check(deep=True)["corrupted"] == 0
 ```
 
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement the checker.**
+- [x] **Step 2: Run them.** Expected: FAIL.
+- [x] **Step 3: Implement the checker.**
   - Look only at files that are `AVAILABLE`. A chunk needs repair when fewer of its nodes are UP than the factor. `exclude` is the node named in `node-down`.
   - Insert tasks with `ON CONFLICT DO NOTHING`.
   - The deep check reads every copy on UP nodes. A copy is bad on `OBJECT_NOT_FOUND`, `CHUNK_CORRUPTED` or a hash that differs from Metadata's. Timeouts and `CHAOS_ERROR` are not bad copies.
   - When at least one good copy exists, remove the bad nodes from the chunk's locations. It is then under-replicated and the normal repair handles it.
   - A thread runs `check(deep=False)` every 60 s.
-- [ ] **Step 4: Implement the worker.** One transaction per task, so a crash releases the lock:
+- [x] **Step 4: Implement the worker.** One transaction per task, so a crash releases the lock:
   1. `SELECT ... WHERE status='PENDING' ORDER BY attempts, id LIMIT 1 FOR UPDATE SKIP LOCKED`
   2. Read the chunk's current locations. If the chunk is gone, or enough copies are UP, mark `DONE`.
   3. Choose the target with `choose_nodes(chunk_id, up_nodes_without_a_copy, 1)`. Copy from a live node, trying each in turn.
@@ -568,8 +568,8 @@ def test_chaos_errors_are_not_corruption(world):
   5. On any failure add 1 to `attempts`; at 5 mark `FAILED`.
 
   The thread loops without pause while tasks succeed, and sleeps 2 s after a failure or when idle. Metrics: counters `replication_tasks_created_total` and `replication_tasks_completed_total`, gauge `replication_tasks_pending`.
-- [ ] **Step 5: Run the unit tests.** Expected: PASS.
-- [ ] **Step 6: Write the end-to-end failure tests.**
+- [x] **Step 5: Run the unit tests.** Expected: PASS.
+- [x] **Step 6: Write the end-to-end failure tests.**
 
 ```python
 def test_node_failure_heals(user, compose):
@@ -590,8 +590,8 @@ def test_download_survives_chaos(user, chaos):
         assert user.download(f) == body
 ```
 
-- [ ] **Step 7: Run them.** `docker compose up -d --build --wait && python -m pytest tests/e2e -v`. Expected: PASS.
-- [ ] **Step 8: Commit.** `feat: add automatic repair and integrity check`
+- [x] **Step 7: Run them.** `docker compose up -d --build --wait && python -m pytest tests/e2e -v`. Expected: PASS.
+- [x] **Step 8: Commit.** `feat: add automatic repair and integrity check`
 
 **Milestone:** the whole platform works locally. Everything after this is operations and documents.
 
