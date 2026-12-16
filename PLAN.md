@@ -282,7 +282,7 @@ Metric: gauge `nodes_up`, read from the database. The sweep thread logs errors a
 
 Environment: `NODE_NAME`, `BASE_URL`, `REGISTRY_URL`, `INTERNAL_TOKEN`, `DATA_DIR=/data`.
 
-- [ ] **Step 1: Write the failing tests.** `put(id, body)` sends the correct hash header.
+- [x] **Step 1: Write the failing tests.** `put(id, body)` sends the correct hash header.
 
 ```python
 def test_round_trip(client, put):
@@ -323,16 +323,16 @@ def test_unknown_node_registers_again():
     assert heartbeat.beat(node_id=9) == 4 and reg.called
 ```
 
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 2: Run them.** Expected: FAIL.
+- [x] **Step 3: Implement.**
   - `chunk_id` is typed `int`, so a path can never leave `DATA_DIR`.
   - Read the raw body in a small async dependency; keep the endpoint itself synchronous.
   - Write to a uniquely named temporary file, fsync, `os.replace`, then upsert the row.
   - Chaos rules live in `chaos_rules` (one row per type) and run as a dependency on the `/objects` routes. `CHAOS_ERROR` is a 503.
   - `beat(node_id: int | None) -> int | None` registers when the id is `None` or unknown, and returns `None` if the Registry cannot be reached. Its thread runs every 5 s and never affects `/ready`.
   - Metrics: gauges `storage_chunks` and `storage_used_bytes`, label `node`.
-- [ ] **Step 4: Run the tests.** Expected: PASS.
-- [ ] **Step 5: Commit.** `feat: add storage node with chaos endpoints`
+- [x] **Step 4: Run the tests.** Expected: PASS.
+- [x] **Step 5: Commit.** `feat: add storage node with chaos endpoints`
 
 ---
 
