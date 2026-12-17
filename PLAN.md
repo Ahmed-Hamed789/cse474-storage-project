@@ -608,16 +608,16 @@ def test_download_survives_chaos(user, chaos):
 - Produces: `infra/deploy.sh <registry-prefix> <image-tag>` and `infra/smoke.py` (exit code 0 on success). Task 9 uses both.
 - Object names: Deployments `auth`, `metadata`, `node-registry`, `replication`; StatefulSets `storage` and `postgres-<service>`; namespace `dfs`.
 
-- [ ] **Step 1: Write the manifests.**
+- [x] **Step 1: Write the manifests.**
   - Deployments have `replicas: 2`; `storage` has 3, with a 1 Gi claim per pod. Each PostgreSQL has a 1 Gi claim.
   - Liveness `/health` and readiness `/ready`: period 5 s, timeout 3 s, 3 failures.
   - `NODE_NAME` comes from `metadata.name`. `BASE_URL` is `http://$(NODE_NAME).storage:8000`. The `storage` Service has `clusterIP: None`.
   - `NODE_TIMEOUT_SECONDS: "15"` is in the node-registry ConfigMap.
   - Requests per service pod: 50m CPU, 96Mi memory. Memory limit: 256Mi.
   - Image: `${REGISTRY}/dfs-<service>:${IMAGE_TAG}`, with `imagePullPolicy: IfNotPresent`. `terminationGracePeriodSeconds: 5` for storage.
-- [ ] **Step 2: Write `deploy.sh`.** Manifests contain the placeholders `${REGISTRY}`, `${IMAGE_TAG}`, `${INTERNAL_TOKEN}`, `${JWT_SECRET}` and `${DB_PASSWORD}`, filled with `sed` and piped to `kubectl apply -f -`. Secret values are reused from the cluster if they exist and generated with `openssl rand -hex 24` otherwise, so a second deploy does not break the databases. It waits for every rollout, up to 180 s each, and exits non-zero on failure.
-- [ ] **Step 3: Write `smoke.py`.** Port-forward Auth and Metadata, register a user with a random email, upload 3 MB, download it and compare hashes. Retry for up to 60 s while nodes register.
-- [ ] **Step 4: Deploy.** Switch the codespace to 4 cores first.
+- [x] **Step 2: Write `deploy.sh`.** Manifests contain the placeholders `${REGISTRY}`, `${IMAGE_TAG}`, `${INTERNAL_TOKEN}`, `${JWT_SECRET}` and `${DB_PASSWORD}`, filled with `sed` and piped to `kubectl apply -f -`. Secret values are reused from the cluster if they exist and generated with `openssl rand -hex 24` otherwise, so a second deploy does not break the databases. It waits for every rollout, up to 180 s each, and exits non-zero on failure.
+- [x] **Step 3: Write `smoke.py`.** Port-forward Auth and Metadata, register a user with a random email, upload 3 MB, download it and compare hashes. Retry for up to 60 s while nodes register.
+- [x] **Step 4: Deploy.** Switch the codespace to 4 cores first.
 
 ```bash
 minikube start --driver=docker --cpus 4 --memory 6g
@@ -630,7 +630,7 @@ kubectl config set-context --current --namespace=dfs
 
 Expected: 15 pods Running and ready, and the smoke test passes.
 
-- [ ] **Step 5: Check each required behaviour and note the result.**
+- [x] **Step 5: Check each required behaviour and note the result.**
 
 | Run | Expect |
 |---|---|
@@ -639,7 +639,7 @@ Expected: 15 pods Running and ready, and the smoke test passes.
 | `kubectl scale deployment metadata --replicas=4` | 4 ready pods |
 | `kubectl scale statefulset storage --replicas=2` | Within about 30 s plus copying time, every chunk is on storage-0 and storage-1. Scale back to 3 |
 
-- [ ] **Step 6: Commit.** `feat: add kubernetes manifests`
+- [x] **Step 6: Commit.** `feat: add kubernetes manifests`
 
 ---
 

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: storage
+  namespace: dfs
+spec:
+  clusterIP: None
+  selector:
+    app: storage
+  ports:
+    - port: 8000
+      targetPort: 8000

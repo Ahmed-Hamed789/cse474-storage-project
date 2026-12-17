@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: replication-config
+  namespace: dfs
+data:
+  REGISTRY_URL: "http://node-registry:8000"
+  METADATA_URL: "http://metadata:8000"
