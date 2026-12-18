@@ -679,7 +679,7 @@ Verification on 2 cores: 17 ready pods, 11 healthy targets, 6 panels checked via
 **Interfaces:**
 - Consumes: `infra/deploy.sh`, `infra/smoke.py`, `tests/e2e`.
 
-- [ ] **Step 1: Write the workflow.** Runs on pull requests and on pushes to `main`. Permissions: `contents: write`, `packages: write`.
+- [x] **Step 1: Write the workflow.** Runs on pull requests and on pushes to `main`. Permissions: `contents: write`, `packages: write`.
 
 | Job | Does |
 |---|---|
@@ -691,10 +691,11 @@ Verification on 2 cores: 17 ready pods, 11 healthy targets, 6 panels checked via
 | `deploy` | `main` only: the steps below |
 | `release` | `main` only: create tag `v0.1.<run number>` and push the images under that tag |
 
-- [ ] **Step 2: Write the deploy job.** Start Minikube in the runner. Pull each image with the job's token and `minikube image load` it, so the cluster needs no registry password. If an earlier `v0.1.*` tag exists, deploy and smoke test it first. Deploy the new commit and run `smoke.py`. If that fails, run `kubectl rollout undo` on the four Deployments and the `storage` StatefulSet, smoke test again to prove the rollback worked, and still fail the job so no release is tagged.
+- [x] **Step 2: Write the deploy job.** Start Minikube in the runner. Pull each image with the job's token and `minikube image load` it, so the cluster needs no registry password. If an earlier `v0.1.*` tag exists, deploy and smoke test it first. Deploy the new commit and run `smoke.py`. If that fails, run `kubectl rollout undo` on the four Deployments and the `storage` StatefulSet, smoke test again to prove the rollback worked, and still fail the job so no release is tagged.
 - [ ] **Step 3: Verify.** Push to `main`: every job is green and tag `v0.1.N` exists. Push a second time: the log shows the previous release being deployed first.
-- [ ] **Step 4: Prove the rollback.** On Minikube (4-core machine): `kubectl set image deployment/auth "*=ghcr.io/none/none:broken"`. The rollout stalls while the old pods keep serving. `kubectl rollout undo deployment/auth` restores it and `smoke.py` passes.
-- [ ] **Step 5: Commit.** `ci: add full pipeline with rollback`
+- [x] **Step 4: Prove the rollback.** On Minikube (4-core machine): `kubectl set image deployment/auth "*=ghcr.io/none/none:broken"`. The rollout stalls while the old pods keep serving. `kubectl rollout undo deployment/auth` restores it and `smoke.py` passes.
+- [x] **Step 5: Commit.** `ci: add full pipeline with rollback`
+Local verification: seven jobs parsed, shell steps syntax checked, Ruff passed. Two-core Minikube: unreachable loopback image, 2 auth replicas available during stall, undo and smoke passed. Hosted pushes, packages and tags not exercised.
 
 ---
 

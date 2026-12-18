@@ -1,0 +1,149 @@
+name: Storage pipeline
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: storage-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  SERVICES: auth metadata storage-node node-registry replication
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements-dev.txt && ruff check .
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [auth, metadata, storage-node, node-registry, replication]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_PASSWORD: test}
+        ports: ['5433:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements-dev.txt -r services/${{ matrix.service }}/requirements.txt
+      - run: python -m pytest -v
+        working-directory: services/${{ matrix.service }}
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:test@localhost:5433/postgres
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          pip install -r requirements-dev.txt -r services/metadata/requirements.txt
+          for key in INTERNAL_TOKEN JWT_SECRET DB_PASSWORD; do echo "$key=$(openssl rand -hex 24)" >> .env; done
+          docker compose up -d --build --wait --wait-timeout 240
+          python -m pytest tests/e2e -v
+      - if: failure()
+        run: docker compose logs --tail=150
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [auth, metadata, storage-node, node-registry, replication]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t dfs-${{ matrix.service }} services/${{ matrix.service }}
+  push:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint, unit, integration, build]
+    runs-on: ubuntu-latest
+    permissions: {contents: read, packages: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          for s in $SERVICES; do
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/dfs-$s:$GITHUB_SHA"
+            docker build -t "$image" "services/$s"
+            docker push "$image"
+          done
+  deploy:
+    needs: push
+    runs-on: ubuntu-latest
+    permissions: {contents: read, packages: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: medyagh/setup-minikube@v0.0.19
+        with:
+          cpus: 2
+          memory: 4096m
+      - run: |
+          set -euo pipefail
+          pip install -r services/metadata/requirements.txt
+          registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          load_images() {
+            for s in $SERVICES; do
+              docker pull "$registry/dfs-$s:$1"
+              minikube image load "$registry/dfs-$s:$1"
+            done
+          }
+          previous=$(git tag -l 'v0.1.*' --sort=-v:refname | sed -n '1p')
+          if [[ -n "$previous" ]]; then
+            echo "Checking previous release $previous"
+            load_images "$previous"
+            bash infra/deploy.sh "$registry" "$previous"
+            python infra/smoke.py
+          fi
+          load_images "$GITHUB_SHA"
+          if ! bash infra/deploy.sh "$registry" "$GITHUB_SHA" || ! python infra/smoke.py; then
+            if [[ -n "$previous" ]]; then
+              for obj in deployment/{auth,metadata,node-registry,replication} statefulset/storage; do
+                current=$(kubectl -n dfs get "$obj" -o jsonpath='{.spec.template.spec.containers[0].image}')
+                if [[ "$current" == *:"$GITHUB_SHA" ]]; then kubectl -n dfs rollout undo "$obj"; fi
+              done
+              for obj in deployment/{auth,metadata,node-registry,replication} statefulset/storage; do
+                kubectl -n dfs rollout status "$obj" --timeout=180s
+              done
+              python infra/smoke.py
+            fi
+            exit 1
+          fi
+  release:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {contents: write, packages: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          tag="v0.1.$GITHUB_RUN_NUMBER"
+          for s in $SERVICES; do
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/dfs-$s"
+            docker pull "$image:$GITHUB_SHA"
+            docker tag "$image:$GITHUB_SHA" "$image:$tag"
+            docker push "$image:$tag"
+          done
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
