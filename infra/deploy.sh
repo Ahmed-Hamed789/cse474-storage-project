@@ -11,12 +11,18 @@ get_secret() {
 export INTERNAL_TOKEN="$(get_secret INTERNAL_TOKEN)"
 export JWT_SECRET="$(get_secret JWT_SECRET)"
 export DB_PASSWORD="$(get_secret DB_PASSWORD)"
-kubectl -n dfs create secret generic dfs-secrets --from-literal=INTERNAL_TOKEN="$INTERNAL_TOKEN" --from-literal=JWT_SECRET="$JWT_SECRET" --from-literal=DB_PASSWORD="$DB_PASSWORD" --dry-run=client -o yaml | kubectl apply -f -
+export GRAFANA_PASSWORD="$(get_secret GRAFANA_PASSWORD)"
+kubectl -n dfs create secret generic dfs-secrets --from-literal=INTERNAL_TOKEN="$INTERNAL_TOKEN" --from-literal=JWT_SECRET="$JWT_SECRET" --from-literal=DB_PASSWORD="$DB_PASSWORD" --from-literal=GRAFANA_PASSWORD="$GRAFANA_PASSWORD" --dry-run=client -o yaml | kubectl apply -f -
 for file in infra/postgres/*.yaml services/*/k8s/*.yaml; do
   envsubst '${REGISTRY} ${IMAGE_TAG} ${INTERNAL_TOKEN} ${JWT_SECRET} ${DB_PASSWORD}' < "$file" | kubectl apply -f -
 done
+kubectl -n dfs create configmap grafana-dashboard --from-file=dashboard.json=infra/monitoring/dashboard.json --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f infra/monitoring/prometheus.yaml -f infra/monitoring/grafana.yaml
 for service in auth metadata node-registry replication; do
   kubectl -n dfs rollout status "statefulset/postgres-$service" --timeout=180s
   kubectl -n dfs rollout status "deployment/$service" --timeout=180s
 done
 kubectl -n dfs rollout status statefulset/storage --timeout=180s
+
+kubectl -n dfs rollout status deployment/prometheus --timeout=180s
+kubectl -n dfs rollout status deployment/grafana --timeout=180s

@@ -10,6 +10,8 @@ spec:
       app: metadata
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
       labels:
         app: metadata
     spec:

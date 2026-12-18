@@ -617,7 +617,7 @@ def test_download_survives_chaos(user, chaos):
   - Image: `${REGISTRY}/dfs-<service>:${IMAGE_TAG}`, with `imagePullPolicy: IfNotPresent`. `terminationGracePeriodSeconds: 5` for storage.
 - [x] **Step 2: Write `deploy.sh`.** Manifests contain the placeholders `${REGISTRY}`, `${IMAGE_TAG}`, `${INTERNAL_TOKEN}`, `${JWT_SECRET}` and `${DB_PASSWORD}`, filled with `sed` and piped to `kubectl apply -f -`. Secret values are reused from the cluster if they exist and generated with `openssl rand -hex 24` otherwise, so a second deploy does not break the databases. It waits for every rollout, up to 180 s each, and exits non-zero on failure.
 - [x] **Step 3: Write `smoke.py`.** Port-forward Auth and Metadata, register a user with a random email, upload 3 MB, download it and compare hashes. Retry for up to 60 s while nodes register.
-- [x] **Step 4: Deploy.** Switch the codespace to 4 cores first.
+- [x] **Step 4: Deploy.** Verified on the existing 2-core Codespace with 4096 MiB instead of the suggested 4 cores.
 
 ```bash
 minikube start --driver=docker --cpus 4 --memory 6g
@@ -669,6 +669,7 @@ Expected: 15 pods Running and ready, and the smoke test passes.
 - [ ] **Step 5: Commit.** `feat: add prometheus and grafana`
 
 ---
+Verification on 2 cores: 17 ready pods, 11 healthy targets, 6 panels checked via the Grafana datasource API (browser reached login only). A 200 MiB curl upload and scale-down showed 2 nodes, 136 repairs created and completed, 0 pending. All three storage pods restored.
 
 ### Task 9: CI/CD
 

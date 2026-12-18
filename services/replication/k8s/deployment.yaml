@@ -10,6 +10,8 @@ spec:
       app: replication
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
       labels:
         app: replication
     spec:

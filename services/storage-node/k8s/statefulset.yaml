@@ -11,6 +11,8 @@ spec:
       app: storage
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
       labels:
         app: storage
     spec:
@@ -33,6 +35,11 @@ spec:
                   fieldPath: metadata.name
             - name: BASE_URL
               value: "http://$(NODE_NAME).storage:8000"
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
           livenessProbe:
             httpGet:
               path: /health
