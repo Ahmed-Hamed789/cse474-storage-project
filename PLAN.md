@@ -705,15 +705,16 @@ Local verification: seven jobs parsed, shell steps syntax checked, Ruff passed. 
 - Create: `docs/services/<name>.md` for all 5 services
 - Create: `docs/architecture.md`, `docs/collaboration.md`, `docs/deployment.md`, `docs/demo.md`, `README.md`
 
-- [ ] **Step 1: Write the 5 service documents.** Each has a Mermaid ERD matching `schema.sql`, the indexes and constraints, the data lifecycle (when rows are created, changed and deleted), a sequence diagram of the main flow, and the API table from this plan. Main flows: login and verify (Auth), upload (Metadata), register, heartbeat and store (Storage Node), failure detection (Node Registry), repair (Replication).
-- [ ] **Step 2: Write the 3 system diagrams.**
+- [x] **Step 1: Write the 5 service documents.** Each has a Mermaid ERD matching `schema.sql`, the indexes and constraints, the data lifecycle (when rows are created, changed and deleted), a sequence diagram of the main flow, and the API table from this plan. Main flows: login and verify (Auth), upload (Metadata), register, heartbeat and store (Storage Node), failure detection (Node Registry), repair (Replication).
+- [x] **Step 2: Write the 3 system diagrams.**
   - **Architecture:** the 5 services, with `node-down` shown as an event sent over REST. Compare with HDFS (NameNode, DataNodes, heartbeats, re-replication) and Ceph (replicas spread over nodes, self-healing), each with a link to its official documentation.
   - **Collaboration:** numbered messages for one upload with replication.
   - **Deployment:** pods, StatefulSets, volumes, Services, Prometheus and Grafana.
-- [ ] **Step 3: Write `README.md`.** What it is, how to run it with Compose and with Minikube, how to run the tests, and links to the documents.
-- [ ] **Step 4: Write `docs/demo.md`** from DESIGN section 9, with the exact commands and the expected result of each.
+- [x] **Step 3: Write `README.md`.** What it is, how to run it with Compose and with Minikube, how to run the tests, and links to the documents.
+- [x] **Step 4: Write `docs/demo.md`** from DESIGN section 9, with the exact commands and the expected result of each.
 - [ ] **Step 5: Check the diagrams on GitHub.** All 13 render without errors.
 - [ ] **Step 6: Rehearse.** Run `docs/demo.md` from a fresh `minikube delete`, twice, without fixing anything by hand in between. Record the second run as a backup in case the internet fails on the day.
 - [ ] **Step 7: Tick every row of DESIGN section 12** against something you have seen working.
-- [ ] **Step 8: Commit.** `docs: add diagrams, readme and demo script`
+- [x] **Step 8: Commit.** `docs: add diagrams, readme and demo script`
 
+Local checks: 13 Mermaid blocks parsed. Hosted rendering, clean-cluster rehearsals, recording and full rubric sign-off remain open.
