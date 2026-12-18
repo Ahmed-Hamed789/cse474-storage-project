@@ -2,6 +2,8 @@
 
 ~~~mermaid
 flowchart LR
+  N -.- HDFS[HDFS heartbeat model]
+  R -.- Ceph[Ceph replica recovery]
   Client -->|Sign in| A[Auth]
   Client -->|File and bearer token| M[Metadata]
   M -->|Verify| A
