@@ -652,9 +652,9 @@ Expected: 15 pods Running and ready, and the smoke test passes.
 **Interfaces:**
 - Consumes: the metrics named in Tasks 1, 2, 3 and 6.
 
-- [ ] **Step 1: Prometheus.** Discover pods in `dfs` through the Kubernetes API (a ServiceAccount with a Role to get, list and watch pods), keeping pods annotated `prometheus.io/scrape: "true"`. Scrape every 2 s. Add that annotation to the five services.
-- [ ] **Step 2: Grafana.** Provision the data source and dashboard from ConfigMaps. Set `GF_DASHBOARDS_MIN_REFRESH_INTERVAL=2s`. The admin password comes from a Secret that `deploy.sh` generates.
-- [ ] **Step 3: Build the dashboard,** refreshing every 2 s:
+- [x] **Step 1: Prometheus.** Discover pods in `dfs` through the Kubernetes API (a ServiceAccount with a Role to get, list and watch pods), keeping pods annotated `prometheus.io/scrape: "true"`. Scrape every 2 s. Add that annotation to the five services.
+- [x] **Step 2: Grafana.** Provision the data source and dashboard from ConfigMaps. Set `GF_DASHBOARDS_MIN_REFRESH_INTERVAL=2s`. The admin password comes from a Secret that `deploy.sh` generates.
+- [x] **Step 3: Build the dashboard,** refreshing every 2 s:
 
 | Panel | Query |
 |---|---|
@@ -665,8 +665,8 @@ Expected: 15 pods Running and ready, and the smoke test passes.
 | Chunks per node | `storage_chunks` |
 | Repair tasks | `sum(replication_tasks_created_total)`, `sum(replication_tasks_completed_total)`, `max(replication_tasks_pending)` |
 
-- [ ] **Step 4: Verify.** Redeploy. All 17 pods are ready and every Prometheus target is UP. Open Grafana with `kubectl port-forward svc/grafana 3000:3000` and forwarded port 3000. Upload 200 MB with `curl` from the terminal, then scale storage to 2. Nodes UP falls to 2, the created and completed counters rise to the same value, and no panel says "No data". If the repair is too quick to see clearly, use a larger file.
-- [ ] **Step 5: Commit.** `feat: add prometheus and grafana`
+- [x] **Step 4: Verify.** Redeploy. All 17 pods are ready and every Prometheus target is UP. Open Grafana with `kubectl port-forward svc/grafana 3000:3000` and forwarded port 3000. Upload 200 MB with `curl` from the terminal, then scale storage to 2. Nodes UP falls to 2, the created and completed counters rise to the same value, and no panel says "No data". If the repair is too quick to see clearly, use a larger file.
+- [x] **Step 5: Commit.** `feat: add prometheus and grafana`
 
 ---
 Verification on 2 cores: 17 ready pods, 11 healthy targets, 6 panels checked via the Grafana datasource API (browser reached login only). A 200 MiB curl upload and scale-down showed 2 nodes, 136 repairs created and completed, 0 pending. All three storage pods restored.
