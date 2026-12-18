@@ -7,8 +7,8 @@
 
 ~~~text
 flowchart LR
-  N -.- HDFS[HDFS heartbeat model]
-  R -.- Ceph[Ceph replica recovery]
+  N[Node Registry] -.- HDFS[HDFS heartbeat model]
+  R[Replication] -.- Ceph[Ceph replica recovery]
   Client -->|Sign in| A[Auth]
   Client -->|File and bearer token| M[Metadata]
   M -->|Verify| A
