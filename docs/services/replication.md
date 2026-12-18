@@ -4,7 +4,12 @@ The policy row defines the desired copy count. A node-down notification schedule
 
 ## Request sequence
 
-~~~mermaid
+![Replication sequence](replication-sequenceDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 sequenceDiagram
     autonumber
     Registry->>Replication: Report node down
@@ -17,9 +22,16 @@ sequenceDiagram
     Replication->>DB: Mark complete
 ~~~
 
+</details>
+
 ## Data model
 
-~~~mermaid
+![Replication data model](replication-erDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 erDiagram
     replication_policies {
         integer id PK
@@ -35,6 +47,8 @@ erDiagram
         timestamptz created_at
     }
 ~~~
+
+</details>
 
 ### Constraints and indexes
 

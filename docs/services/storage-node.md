@@ -4,7 +4,12 @@ Each replica keeps local bytes and a SQLite index on its own volume. A write che
 
 ## Request sequence
 
-~~~mermaid
+![Storage Node sequence](storage-node-sequenceDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 sequenceDiagram
     autonumber
     Storage->>Registry: Register stable name and URL
@@ -15,9 +20,16 @@ sequenceDiagram
     Storage-->>Metadata: Size and hash
 ~~~
 
+</details>
+
 ## Data model
 
-~~~mermaid
+![Storage Node data model](storage-node-erDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 erDiagram
     objects {
         integer chunk_id PK
@@ -32,6 +44,8 @@ erDiagram
         integer enabled
     }
 ~~~
+
+</details>
 
 ### Constraints and indexes
 

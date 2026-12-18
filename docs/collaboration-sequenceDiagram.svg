@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1135.133 788" width="1135.133" height="788" style="--bg:#ffffff;--fg:#163450;--accent:#06796e;background:var(--bg)">
+<style>
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<g class="block" data-type="loop" data-label="Each chunk in order">
+  <rect x="295.9785" y="278" width="809.1545000000001" height="380" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="295.9785" y="278" width="154.93000000000004" height="18" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="301.9785" y="287" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">loop [Each chunk in order]</text>
+</g>
+<line class="lifeline" data-actor="Client" x1="70" y1="70" x2="70" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Auth" x1="210" y1="70" x2="210" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Metadata" x1="350" y1="70" x2="350" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Catalog" x1="490" y1="70" x2="490" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Replication" x1="630" y1="70" x2="630" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Registry" x1="770" y1="70" x2="770" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="StorageA" x1="910" y1="70" x2="910" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="StorageB" x1="1050" y1="70" x2="1050" y2="758" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="Client" data-to="Auth" data-label="Log in" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="90" x2="210" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="140" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Log in</text>
+</g>
+<g class="message" data-from="Auth" data-to="Client" data-label="Bearer token" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="210" y1="130" x2="70" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="140" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Bearer token</text>
+</g>
+<g class="message" data-from="Client" data-to="Metadata" data-label="POST /files with multipart file" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="170" x2="350" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="210" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /files with multipart file</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Auth" data-label="Verify caller" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="210" x2="210" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="280" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Verify caller</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Catalog" data-label="Create UPLOADING row" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="250" x2="490" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="420" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Create UPLOADING row</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Catalog" data-label="Assign ID and save digest" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="318" x2="490" y2="318" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="420" y="308" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Assign ID and save digest</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Replication" data-label="POST /replication/plan" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="358" x2="630" y2="358" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="490" y="348" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /replication/plan</text>
+</g>
+<g class="message" data-from="Replication" data-to="Registry" data-label="GET healthy nodes" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="630" y1="398" x2="770" y2="398" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="700" y="388" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET healthy nodes</text>
+</g>
+<g class="message" data-from="Replication" data-to="Metadata" data-label="Two distinct targets" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="630" y1="438" x2="350" y2="438" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="490" y="428" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Two distinct targets</text>
+</g>
+<g class="message" data-from="Metadata" data-to="StorageA" data-label="PUT bytes and SHA-256" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="478" x2="910" y2="478" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="630" y="468" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">PUT bytes and SHA-256</text>
+</g>
+<g class="message" data-from="StorageA" data-to="Metadata" data-label="Confirm stored object" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="910" y1="518" x2="350" y2="518" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="630" y="508" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Confirm stored object</text>
+</g>
+<g class="message" data-from="Metadata" data-to="StorageB" data-label="PUT same bytes and SHA-256" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="558" x2="1050" y2="558" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="700" y="548" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">PUT same bytes and SHA-256</text>
+</g>
+<g class="message" data-from="StorageB" data-to="Metadata" data-label="Confirm stored object" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="1050" y1="598" x2="350" y2="598" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="700" y="588" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Confirm stored object</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Catalog" data-label="Save both replica locations" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="638" x2="490" y2="638" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="420" y="628" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Save both replica locations</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Catalog" data-label="Mark AVAILABLE" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="678" x2="490" y2="678" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="420" y="668" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Mark AVAILABLE</text>
+</g>
+<g class="message" data-from="Metadata" data-to="Client" data-label="201 and file ID" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="350" y1="718" x2="70" y2="718" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="210" y="708" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">201 and file ID</text>
+</g>
+<g class="actor" data-id="Client" data-label="Client" data-type="participant">
+  <rect x="30" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="70" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Client</text>
+</g>
+<g class="actor" data-id="Auth" data-label="Auth" data-type="participant">
+  <rect x="170" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="210" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Auth</text>
+</g>
+<g class="actor" data-id="Metadata" data-label="Metadata" data-type="participant">
+  <rect x="305.9785" y="30" width="88.043" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="350" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Metadata</text>
+</g>
+<g class="actor" data-id="Catalog" data-label="Catalog" data-type="participant">
+  <rect x="450" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="490" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Catalog</text>
+</g>
+<g class="actor" data-id="Replication" data-label="Replication" data-type="participant">
+  <rect x="580.421" y="30" width="99.158" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="630" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Replication</text>
+</g>
+<g class="actor" data-id="Registry" data-label="Registry" data-type="participant">
+  <rect x="727.831" y="30" width="84.338" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="770" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Registry</text>
+</g>
+<g class="actor" data-id="StorageA" data-label="StorageA" data-type="participant">
+  <rect x="864.867" y="30" width="90.266" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="910" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">StorageA</text>
+</g>
+<g class="actor" data-id="StorageB" data-label="StorageB" data-type="participant">
+  <rect x="1004.867" y="30" width="90.266" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1050" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">StorageB</text>
+</g>
+</svg>

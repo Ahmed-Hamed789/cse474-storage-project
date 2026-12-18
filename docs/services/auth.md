@@ -4,7 +4,12 @@ Registration stores a password hash. Login checks it and records a hashed refres
 
 ## Request sequence
 
-~~~mermaid
+![Auth sequence](auth-sequenceDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 sequenceDiagram
     autonumber
     Client->>Auth: POST /auth/login
@@ -16,9 +21,16 @@ sequenceDiagram
     Auth-->>Metadata: User ID and role
 ~~~
 
+</details>
+
 ## Data model
 
-~~~mermaid
+![Auth data model](auth-erDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 erDiagram
     users {
         bigserial id PK
@@ -36,6 +48,8 @@ erDiagram
     }
     users ||--o{ refresh_tokens : owns
 ~~~
+
+</details>
 
 ### Constraints and indexes
 

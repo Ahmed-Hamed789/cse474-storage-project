@@ -4,7 +4,12 @@ Registration records a stable name and current URL. Heartbeats refresh last_seen
 
 ## Request sequence
 
-~~~mermaid
+![Node Registry sequence](node-registry-sequenceDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 sequenceDiagram
     autonumber
     Storage->>Registry: Register and heartbeat
@@ -15,9 +20,16 @@ sequenceDiagram
     Replication-->>Registry: Tasks created
 ~~~
 
+</details>
+
 ## Data model
 
-~~~mermaid
+![Node Registry data model](node-registry-erDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 erDiagram
     nodes {
         serial id PK
@@ -28,6 +40,8 @@ erDiagram
         bigint used_bytes
     }
 ~~~
+
+</details>
 
 ### Constraints and indexes
 

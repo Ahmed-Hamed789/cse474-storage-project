@@ -1,6 +1,11 @@
 # Uploading a file with two replicas
 
-~~~mermaid
+![Collaboration sequence](collaboration-sequenceDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 sequenceDiagram
     autonumber
     Client->>Auth: Log in
@@ -22,5 +27,7 @@ sequenceDiagram
     Metadata->>Catalog: Mark AVAILABLE
     Metadata-->>Client: 201 and file ID
 ~~~
+
+</details>
 
 Catalog is Metadata’s PostgreSQL database. The two storage participants represent a placement decision for one chunk. The next chunk can land on a different pair. The download path uses chunk order and can retry a second replica when the first fails.

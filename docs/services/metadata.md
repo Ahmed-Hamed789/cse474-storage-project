@@ -4,7 +4,12 @@ A file starts UPLOADING. Each ordered chunk has a digest and one location per di
 
 ## Request sequence
 
-~~~mermaid
+![Metadata sequence](metadata-sequenceDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 sequenceDiagram
     autonumber
     Client->>Metadata: POST /files
@@ -18,9 +23,16 @@ sequenceDiagram
     Metadata-->>Client: 201 with file ID
 ~~~
 
+</details>
+
 ## Data model
 
-~~~mermaid
+![Metadata data model](metadata-erDiagram.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 erDiagram
     files {
         bigserial id PK
@@ -45,6 +57,8 @@ erDiagram
     files ||--o{ chunks : contains
     chunks ||--o{ chunk_locations : maps
 ~~~
+
+</details>
 
 ### Constraints and indexes
 

@@ -1,6 +1,11 @@
 # Minikube deployment
 
-~~~mermaid
+![Deployment flow](deployment-flowchart.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 flowchart TB
     Browser -->|Private forward| G[Grafana Service and pod]
     G --> P[Prometheus Service and pod]
@@ -17,6 +22,8 @@ flowchart TB
     end
     Client -->|Private forwards| API
 ~~~
+
+</details>
 
 The four application Deployments start with two replicas each. Eight application pods, four database pods, three storage pods and two monitoring pods give 17 ready pods. Prometheus discovers the 11 application and storage targets. ConfigMaps provision Grafana’s data source and dashboard. The generated admin password stays in a Kubernetes Secret.
 

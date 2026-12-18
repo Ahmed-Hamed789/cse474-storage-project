@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1017.8399999999999 246" width="1017.8399999999999" height="246" style="--bg:#ffffff;--fg:#163450;--accent:#06796e;background:var(--bg)">
+<style>
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+</defs>
+<polyline class="er-relationship" data-entity1="files" data-entity2="chunks" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="contains" points="219.79999999999998,123 449.842,123" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="chunks" data-entity2="chunk_locations" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="maps" points="603.242,123 817.8399999999999,123" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="entity" data-id="files" data-label="files">
+  <rect x="40" y="40" width="179.79999999999998" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="179.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="129.89999999999998" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">files</text>
+  <line x1="40" y1="74" x2="219.79999999999998" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="46" y="78" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="57.155" y="85" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="76.31" y="85" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigserial</tspan></text>
+  <text x="211.79999999999998" y="85" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <text x="48" y="107" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="211.79999999999998" y="107" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">owner_id</tspan></text>
+  <text x="48" y="129" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="211.79999999999998" y="129" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">filename</tspan></text>
+  <text x="48" y="151" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="211.79999999999998" y="151" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">size</tspan></text>
+  <text x="48" y="173" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="211.79999999999998" y="173" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">status</tspan></text>
+  <text x="48" y="195" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="211.79999999999998" y="195" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">created_at</tspan></text>
+</g>
+<g class="entity" data-id="chunks" data-label="chunks">
+  <rect x="449.842" y="51" width="153.39999999999998" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="449.842" y="51" width="153.39999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="526.5419999999999" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">chunks</text>
+  <line x1="449.842" y1="85" x2="603.242" y2="85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="455.842" y="89" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="466.99699999999996" y="96" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="486.152" y="96" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigserial</tspan></text>
+  <text x="595.242" y="96" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <rect x="455.842" y="111" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="466.99699999999996" y="118" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="486.152" y="118" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="595.242" y="118" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">file_id</tspan></text>
+  <text x="457.842" y="140" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="595.242" y="140" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">chunk_no</tspan></text>
+  <text x="457.842" y="162" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="595.242" y="162" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">hash</tspan></text>
+  <text x="457.842" y="184" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="595.242" y="184" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">size</tspan></text>
+</g>
+<g class="entity" data-id="chunk_locations" data-label="chunk_locations">
+  <rect x="817.8399999999999" y="73" width="160" height="100" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="817.8399999999999" y="73" width="160" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="897.8399999999999" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">chunk_locations</text>
+  <line x1="817.8399999999999" y1="107" x2="977.8399999999999" y2="107" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="823.8399999999999" y="111" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="834.9949999999999" y="118" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="854.1499999999999" y="118" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigserial</tspan></text>
+  <text x="969.8399999999999" y="118" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <rect x="823.8399999999999" y="133" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="834.9949999999999" y="140" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="854.1499999999999" y="140" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="969.8399999999999" y="140" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">chunk_id</tspan></text>
+  <text x="825.8399999999999" y="162" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="969.8399999999999" y="162" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">node_id</tspan></text>
+</g>
+<line x1="223.79999999999998" y1="117" x2="223.79999999999998" y2="129" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="227.79999999999998" y1="117" x2="227.79999999999998" y2="129" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="445.842" y1="130" x2="433.842" y2="123" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="445.842" y1="123" x2="433.842" y2="123" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="445.842" y1="116" x2="433.842" y2="123" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="429.842" cy="123" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="607.242" y1="117" x2="607.242" y2="129" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="611.242" y1="117" x2="611.242" y2="129" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="813.8399999999999" y1="130" x2="801.8399999999999" y2="123" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="813.8399999999999" y1="123" x2="801.8399999999999" y2="123" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="813.8399999999999" y1="116" x2="801.8399999999999" y2="123" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="797.8399999999999" cy="123" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<rect x="309.79999999999995" y="112.85" width="50.04200000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="334.82099999999997" y="123" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">contains</text>
+<rect x="693.242" y="112.85" width="34.598" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="710.5409999999999" y="123" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">maps</text>
+</svg>

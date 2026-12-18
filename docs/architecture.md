@@ -1,6 +1,11 @@
 # How a file survives a node failure
 
-~~~mermaid
+![Architecture flow](architecture-flowchart.svg)
+
+<details>
+<summary>Editable Mermaid source</summary>
+
+~~~text
 flowchart LR
   N -.- HDFS[HDFS heartbeat model]
   R -.- Ceph[Ceph replica recovery]
@@ -15,6 +20,8 @@ flowchart LR
   R -->|Read and replace locations| M
   R -->|Copy verified bytes| S
 ~~~
+
+</details>
 
 Metadata owns the ordering and location of chunks. It proxies the bytes, so its network capacity limits throughput. Node Registry owns liveness. A failed heartbeat can signal a partition as well as a crash. Replication must find an intact source and a distinct live destination before it can restore redundancy.
 

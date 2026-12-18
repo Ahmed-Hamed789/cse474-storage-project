@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842.169 440" width="842.169" height="440" style="--bg:#ffffff;--fg:#163450;--accent:#06796e;background:var(--bg)">
+<style>
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="Registry" x1="72.169" y1="70" x2="72.169" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Replication" x1="212.16899999999998" y1="70" x2="212.16899999999998" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Metadata" x1="352.169" y1="70" x2="352.169" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="DB" x1="492.169" y1="70" x2="492.169" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Source" x1="632.169" y1="70" x2="632.169" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Target" x1="772.169" y1="70" x2="772.169" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="Registry" data-to="Replication" data-label="Report node down" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="72.169" y1="90" x2="212.16899999999998" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="142.16899999999998" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Report node down</text>
+</g>
+<g class="message" data-from="Replication" data-to="Metadata" data-label="Locate affected chunks" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="130" x2="352.169" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="282.169" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Locate affected chunks</text>
+</g>
+<g class="message" data-from="Replication" data-to="DB" data-label="Queue missing copies" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="170" x2="492.169" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="352.169" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Queue missing copies</text>
+</g>
+<g class="message" data-from="Replication" data-to="Registry" data-label="List healthy nodes" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="210" x2="72.169" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="142.16899999999998" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">List healthy nodes</text>
+</g>
+<g class="message" data-from="Replication" data-to="Source" data-label="GET surviving object" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="250" x2="632.169" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="422.169" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET surviving object</text>
+</g>
+<g class="message" data-from="Replication" data-to="Target" data-label="PUT verified bytes" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="290" x2="772.169" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="492.169" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">PUT verified bytes</text>
+</g>
+<g class="message" data-from="Replication" data-to="Metadata" data-label="Replace locations" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="330" x2="352.169" y2="330" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="282.169" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Replace locations</text>
+</g>
+<g class="message" data-from="Replication" data-to="DB" data-label="Mark complete" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="212.16899999999998" y1="370" x2="492.169" y2="370" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="352.169" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Mark complete</text>
+</g>
+<g class="actor" data-id="Registry" data-label="Registry" data-type="participant">
+  <rect x="30" y="30" width="84.338" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="72.169" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Registry</text>
+</g>
+<g class="actor" data-id="Replication" data-label="Replication" data-type="participant">
+  <rect x="162.58999999999997" y="30" width="99.158" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="212.16899999999998" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Replication</text>
+</g>
+<g class="actor" data-id="Metadata" data-label="Metadata" data-type="participant">
+  <rect x="308.1475" y="30" width="88.043" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="352.169" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Metadata</text>
+</g>
+<g class="actor" data-id="DB" data-label="DB" data-type="participant">
+  <rect x="452.169" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="492.169" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">DB</text>
+</g>
+<g class="actor" data-id="Source" data-label="Source" data-type="participant">
+  <rect x="592.169" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="632.169" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Source</text>
+</g>
+<g class="actor" data-id="Target" data-label="Target" data-type="participant">
+  <rect x="732.169" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="772.169" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Target</text>
+</g>
+</svg>
